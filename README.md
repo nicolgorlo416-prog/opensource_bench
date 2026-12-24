@@ -34,12 +34,15 @@ Exit-Code 1 bei jedem `FAIL`. Gerenderte Komponenten liegen in `out/.cache` (Sch
 |---|---|
 | `out/stl/*.stl` | Baugruppen in Montagelage, dazu `assembly_000…055.stl` (nicht versioniert, 28 MB) |
 | `out/png/*.png` | Ansichten, Schnitte, Explosion |
+| `out/exploded.png`, `out/exploded.pdf` | Explosionszeichnung mit Positionsnummern und Stückzahlen |
 | `out/ladder.dxf` | Laserkontur der Kerbleiter (2 Stück) |
 | `out/bom.csv`, `out/cutlist.md` | Stückliste (`;`-getrennt, UTF-8 mit BOM), Zuschnittliste |
 | `out/calcs.txt` | Berechnungsprotokoll |
 | `out/variants.md` | Prüfergebnis aller 54 Variantenkombinationen |
 
 In der GUI `assembly.scad` öffnen. Schalter: `backrest_angle_deg`, `section_view`, `section_y`, `explode`, `show_pads`, `show_equipment`, `export_part`.
+
+![Explosionszeichnung](out/exploded.png)
 
 ## Varianten
 

@@ -11,9 +11,9 @@ include <parts/pads.scad>
 
 a = (export_part=="" || export_posed) ? backrest_angle_deg : 0;
 
-// COMP|Name|Baugruppe|Kinematik|Dichte kg/m3 (0 = Zukaufmasse/keine)
+// COMP|Name|Baugruppe|Kinematik|Dichte kg/m3 (0 = Zukaufmasse/keine)|Explosionsvektor
 module comp(name, grp, kin, rho, ex, col) {
-  echo(str("COMP|",name,"|",grp,"|",kin,"|",rho));
+  echo(str("COMP|",name,"|",grp,"|",kin,"|",rho,"|",ex));
   if (export_part=="" || export_part==name) color(col) translate(explode*ex) children();
 }
 module on_back() translate([x_piv,0,z_piv]) rotate([0,a,0]) translate([-x_piv,0,-z_piv]) children();

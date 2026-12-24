@@ -16,6 +16,8 @@ import numpy as np
 import trimesh
 import manifold3d as m3
 
+import exploded_drawing
+
 ROOT = Path(__file__).resolve().parents[1]
 ASM = ROOT / "assembly.scad"
 CACHE = ROOT / "out" / ".cache"
@@ -74,7 +76,7 @@ class Model:
             elif f[0] == "CUT":
                 self.cut.append((f[1], f[2], *(round(float(v), 1) for v in f[3:6]), f[6]))
             elif f[0] == "COMP":
-                self.comps[f[1]] = dict(grp=f[2], kin=f[3], rho=float(f[4]))
+                self.comps[f[1]] = dict(grp=f[2], kin=f[3], rho=float(f[4]), ex=ast.literal_eval(f[5]))
 
     def component(self, name):
         """STL in Montagelage 0 Grad; Cache-Schluessel = Hash der ausgewerteten CSG."""
@@ -434,6 +436,10 @@ def export(model, out):
              ["--imgsize", "1600,1000", "--camera", cam, "--projection", "o" if name[:4] in ("side", "fron", "rear", "top", "bott", "sect") else "p",
               "--colorscheme", "Tomorrow"], gui=True)
     with ThreadPoolExecutor(os.cpu_count()) as ex: list(ex.map(png, VIEWS.items()))
+    d = exploded_drawing
+    d.draw(model, lambda path, w, h: scad(path, {**model.defs, "backrest_angle_deg": 0, "explode": 1, "show_equipment": False}, [
+        "--imgsize", f"{w},{h}", "--camera", ",".join(map(str, (*d.CENTER, *d.ROT, d.DIST))), "--projection", "o", "--colorscheme", "Tomorrow"], gui=True),
+        out/"exploded.png", out/"exploded.pdf")
     (out/"ladder.dxf").unlink(missing_ok=True)
     if not model.p["pin_ladder"]: scad(out/"ladder.dxf", {**model.defs, "export_part": "ladder_2d"})
     write_lists(model, out)
