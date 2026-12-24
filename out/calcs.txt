@@ -1,5 +1,5 @@
 BERECHNUNGSPROTOKOLL Schraegbank
-Variante: offset_cantilever, tip_and_roll, open_bays_dividers, laser_notched_flatbar
+Variante: slim_flush, tip_and_roll, open_bays_dividers, laser_notched_flatbar
 Handrechnung an Ersatzsystemen; Polster-, Scheiben- und Rollenmasse sind [UNVERIFIED].
 
 1 Bemessungslast
@@ -31,6 +31,8 @@ Winkel  x_Raste  beta   Hebelarm  F_Strebe  R_Scharnier  V_Leiter  H_Leiter
 [OK  ] Leiter-Verankerung M8 Abscheren je Schraube: 1381.8 <= 12625.0 N  (Ausnutzung 11 %)
 [OK  ] Leiter-Verankerung Lochleibung Multiplex: 8.2 <= 48.3 N/mm2  (Ausnutzung 17 %)
 [OK  ] Deckel Biegung unter Leiter (mittragend 150 mm): 20.5 <= 27.7 N/mm2  (Ausnutzung 74 %)
+[OK  ] Rail-Verankerung Lochleibung Multiplex: 4.9 <= 48.3 N/mm2  (Ausnutzung 10 %)
+[OK  ] Riegel ueber Scheibenfenster Biegung: 7.6 <= 27.7 N/mm2  (Ausnutzung 27 %)
 
 5 Lehnenrahmen und Scharnier
 ----------------------------
@@ -41,42 +43,44 @@ Winkel  x_Raste  beta   Hebelarm  F_Strebe  R_Scharnier  V_Leiter  H_Leiter
 
 6 Basisrail, Sitz, Stuetze
 --------------------------
-[OK  ] Rail-Kragarm: F_design 50 mm hinter Sitzvorderkante, Stuetze ignoriert: 53.7 <= 235.0 N/mm2  (Ausnutzung 23 %)
-       Durchbiegung charakteristisch (ohne Stuetze): 0.04 mm
-[OK  ] Stuetze Knicken (F_design auf eine Stuetze): 4208.5 <= 1043698.2 N  (Ausnutzung 0 %)
+[OK  ] Rail-Kragarm: F_design 50 mm hinter Sitzvorderkante, Stuetze ignoriert: 0.4 <= 235.0 N/mm2  (Ausnutzung 0 %)
+       Durchbiegung charakteristisch (ohne Stuetze): 0.00 mm
 [OK  ] Sitztraeger Biegung: F_design auf einem Traeger: 179.9 <= 235.0 N/mm2  (Ausnutzung 77 %)
 
 7 Massen und Schwerpunkt
 ------------------------
-leer    :  63.3 kg, Schwerpunkt x=549 y=1 z=261 mm
-beladen : 108.3 kg, Schwerpunkt x=431 y=-7 z=217 mm
+leer    :  47.5 kg, Schwerpunkt x=555 y=-0 z=285 mm
+beladen :  92.5 kg, Schwerpunkt x=458 y=-0 z=219 mm
 
 8 Kippsicherheit (leer = unguenstig)
 ------------------------------------
-[OK  ] Laengs vorn: Nutzer sitzt auf Vorderkante, Kipp-/Standmoment: 3646.5 <= 35556.5 kg*mm  (Ausnutzung 10 %)
-[OK  ] Laengs hinten: Nutzer sitzt auf Kopfende (x=50): 6630.0 <= 27771.5 kg*mm  (Ausnutzung 24 %)
-[OK  ] Quer: Langhantel einseitig entladen (Scheiben bei y=950), Resultierende: 143.7 <= 205.0 mm  (Ausnutzung 70 %)
+[OK  ] Laengs vorn: Nutzer sitzt auf Vorderkante, Kipp-/Standmoment: 7735.0 <= 24638.0 kg*mm  (Ausnutzung 31 %)
+[OK  ] Laengs hinten: Nutzer sitzt auf Kopfende (x=50): 3094.0 <= 22636.8 kg*mm  (Ausnutzung 14 %)
+[OK  ] Quer: Langhantel einseitig entladen (Scheiben bei y=950), Resultierende bei x=501: 156.2 <= 180.5 mm  (Ausnutzung 87 %)
+[OK  ] Quer: Nutzer sitzt auf Seitenkante Sitz (y=150), Resultierende bei x=869: 96.3 <= 128.9 mm  (Ausnutzung 75 %)
+[OK  ] Quer: sitzend, 25 kg einseitig bei y=500, Resultierende bei x=784: 79.4 <= 140.7 mm  (Ausnutzung 56 %)
 
 9 Tip & Roll
 ------------
-Rollen greifen ab 4.8 Grad Kippwinkel (Hinterkante Fuss 60 mm vor Achse)
-[OK  ] Schleppwinkel 15 Grad ohne Bodenkontakt: 15.0 <= 23.8 Grad  (Ausnutzung 63 %)
-Griffhoehe bei 15 Grad: 523 mm, bei max. 24 Grad: 668 mm
-[OK  ] Anhebekraft am Griff, leer: 298.0 <= 350.0 N  (Ausnutzung 85 %)
-       Last je Rolle (leer): 16 kg
-[WARN] Anhebekraft am Griff, mit Equipment: 393.9 <= 350.0 N  (Ausnutzung 113 %)
-       Last je Rolle (beladen): 34 kg
+Rollen greifen ab 7.6 Grad Kippwinkel (Hinterkante Fuss 38 mm vor Achse)
+[OK  ] Schleppwinkel 15 Grad ohne Bodenkontakt: 15.0 <= 44.6 Grad  (Ausnutzung 34 %)
+Griffhoehe bei 15 Grad: 536 mm, bei max. 45 Grad: 1001 mm
+[OK  ] Anhebekraft am Griff, leer: 214.0 <= 350.0 N  (Ausnutzung 61 %)
+       Last je Rolle (leer): 13 kg
+[OK  ] Anhebekraft am Griff, mit Equipment: 341.3 <= 350.0 N  (Ausnutzung 98 %)
+       Last je Rolle (beladen): 29 kg
 
 10 Geometrie und Kollision
 --------------------------
-Huellmass 0 Grad: L 1202 x B 551 x H 450 mm; Polsterlaenge 1194 mm, Polsterspalt 74 mm
+Huellmass 0 Grad: L 1212 x B 651 x H 450 mm; Polsterlaenge 1194 mm, Polsterspalt 74 mm
 [OK  ] Gesamthoehe flach: 450.0 <= 450.0 mm  (Ausnutzung 100 %)
-[OK  ] Gesamtbreite (hart): 551.2 <= 900.0 mm  (Ausnutzung 61 %)
-[OK  ] Gesamtbreite (Ziel Tuerdurchgang): 551.2 <= 660.0 mm  (Ausnutzung 84 %)
+[OK  ] Gesamtbreite (hart): 651.2 <= 900.0 mm  (Ausnutzung 72 %)
+[OK  ] Gesamtbreite (Ziel Tuerdurchgang): 651.2 <= 660.0 mm  (Ausnutzung 99 %)
+[OK  ] Ellenbogenzone: Breite aller Teile ueber z=150: 306.0 <= 310.0 mm  (Ausnutzung 99 %)
 [OK  ] Bodendurchdringung: 0.0 <= 0.0 mm  (Ausnutzung 0 %)
 [OK  ] Kollisionen in Rasten [0, 15, 30, 45, 55] und Schwenk in 2.5-Grad-Schritten: 0.0 <= 0.0 Paare  (Ausnutzung 0 %)
 [WARN] Polsterspalt 74 mm bei 0 Grad: folgt zwingend aus Drehpunkt unter dem Polster, starrem Sitz und 55 Grad
 
 Ergebnis
 --------
-25 OK, 2 WARN, 0 FAIL
+30 OK, 1 WARN, 0 FAIL

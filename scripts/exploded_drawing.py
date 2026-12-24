@@ -12,7 +12,7 @@ LABELS = {
     "sr_arms": "Strebenarm 30x8", "sr_pin": "Rastbolzen d12", "fr_carriers": "Sitzträger 40x10", "fr_rails": "Basisrail 40x40x3",
     "fr_brackets": "Scharnierbock 45x10", "fr_buffers": "Gummipuffer d25", "fr_anchors": "Rail-Anker L40x40x4", "la_bars": "Kerbleiter 50x6",
     "la_angles": "Leiterwinkel L30x30x4", "fr_posts": "Vordere Stütze 40x40x3", "mob_handle": "Griff", "corpus_top": "Deckel 21 mm",
-    "corpus_webs": "Mittelsteg 21 mm", "corpus_panels": "Stirnwand 21 mm", "corpus_stiles": "Eckstiel 21 mm", "corpus_bulkheads": "Schott 21 mm",
+    "corpus_webs": "Längssteg 21 mm", "corpus_panels": "Stirnwand 21 mm", "corpus_stiles": "Eckstiel 21 mm", "corpus_bulkheads": "Schott 21 mm",
     "corpus_bottom": "Boden 21 mm", "st_mats": "Gummimatte 4 mm", "st_lips": "Gummilippe 25x8", "st_dividers": "Trennsteg 12 mm",
     "st_drawers": "Schublade", "st_slides": "Schubladenschiene", "mob_feet": "Gummifuß d40x20", "mob_traverses": "Traverse 40x40x3",
     "mob_rollers": "Kipprolle d75", "mob_lift_casters": "Heberolle", "mob_casters": "Lenkrolle d50"}

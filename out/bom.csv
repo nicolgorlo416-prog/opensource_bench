@@ -1,56 +1,53 @@
 ﻿Pos;Kategorie;Bezeichnung;Spezifikation;Menge;Einheit;Bemerkung
-1;Halbzeug;Birke Multiplex 12;Zuschnitt siehe cutlist.md;0.07;m2;netto, Verschnitt zuschlagen
-2;Halbzeug;Birke Multiplex 21;Zuschnitt siehe cutlist.md;1.87;m2;netto, Verschnitt zuschlagen
-3;Halbzeug;EPDM/Gummimatte 4;Zuschnitt siehe cutlist.md;0.40;m2;netto, Verschnitt zuschlagen
+1;Halbzeug;Birke Multiplex 12;Zuschnitt siehe cutlist.md;0.09;m2;netto, Verschnitt zuschlagen
+2;Halbzeug;Birke Multiplex 21;Zuschnitt siehe cutlist.md;1.30;m2;netto, Verschnitt zuschlagen
+3;Halbzeug;EPDM/Gummimatte 4;Zuschnitt siehe cutlist.md;0.20;m2;netto, Verschnitt zuschlagen
 4;Halbzeug;Flachstahl 30x8 S235JR;Zuschnitt siehe cutlist.md;0.77;m;netto, Verschnitt zuschlagen
 5;Halbzeug;Flachstahl 40x10 S235JR;Zuschnitt siehe cutlist.md;0.54;m;netto, Verschnitt zuschlagen
 6;Halbzeug;Flachstahl 45x10 S235JR;Zuschnitt siehe cutlist.md;0.23;m;netto, Verschnitt zuschlagen
 7;Halbzeug;Flachstahl 50x6 S235JR;Zuschnitt siehe cutlist.md;0.71;m;netto, Verschnitt zuschlagen
 8;Halbzeug;Flachstahl 60x5 S235JR;Zuschnitt siehe cutlist.md;0.80;m;netto, Verschnitt zuschlagen
 9;Halbzeug;Rechteckrohr 40x30x3 S235JR;Zuschnitt siehe cutlist.md;1.44;m;netto, Verschnitt zuschlagen
-10;Halbzeug;Rechteckrohr 40x40x3 S235JR;Zuschnitt siehe cutlist.md;2.98;m;netto, Verschnitt zuschlagen
-11;Halbzeug;Rundrohr 25x2 S235JR;Zuschnitt siehe cutlist.md;0.19;m;netto, Verschnitt zuschlagen
-12;Halbzeug;Rundstahl d12 h9 42CrMo4+QT;Zuschnitt siehe cutlist.md;0.10;m;netto, Verschnitt zuschlagen
-13;Halbzeug;Winkel 30x30x4 S235JR;Zuschnitt siehe cutlist.md;0.26;m;netto, Verschnitt zuschlagen
-14;Halbzeug;Winkel 40x40x4 S235JR;Zuschnitt siehe cutlist.md;0.62;m;netto, Verschnitt zuschlagen
-15;Normteil;Anlaufscheibe PTFE/POM;16/30x2;4;Stk;Holm - Scharnierbock
-16;Normteil;Blindnietmutter Kleinflansch, Stahl;M6;6;Stk;
-17;Normteil;Blindnietmutter Kleinflansch, Stahl;M8;4;Stk;
-18;Normteil;Bundlose Gleitbuchse Bronze/PTFE;16/18x30;2;Stk;
-19;Normteil;Gewindestange DIN 976 - 8.8;M10x275;1;Stk;
-20;Normteil;Hutmutter DIN 1587;M10;2;Stk;
-21;Normteil;Passscheibe DIN 988;12x18x2;2;Stk;
-22;Normteil;Rampa-Muffe Typ B;M6x15;52;Stk;
-23;Normteil;Rampa-Muffe Typ B;M8x18;4;Stk;
-24;Normteil;Scheibe DIN 125 A;M8;60;Stk;
-25;Normteil;Scheibe DIN 125 A;M12;2;Stk;
-26;Normteil;Scheibe DIN 125 A;M16;4;Stk;
-27;Normteil;Scheibe DIN 9021;M6;52;Stk;
-28;Normteil;Scheibe DIN 9021;M8;30;Stk;
-29;Normteil;Scheibe DIN 9021;M10;2;Stk;
-30;Normteil;Senkschraube DIN 7991 - 8.8;M6x20;6;Stk;
-31;Normteil;Senkschraube DIN 7991 - 8.8;M8x20;6;Stk;
-32;Normteil;Senkschraube DIN 7991 - 8.8;M8x30;4;Stk;
-33;Normteil;Senkschraube DIN 7991 - 8.8;M8x65;4;Stk;
-34;Normteil;Sicherungsmutter DIN 985 - 8;M8;46;Stk;
-35;Normteil;Sicherungsmutter DIN 985 - 8;M12;2;Stk;
-36;Normteil;Sicherungsmutter DIN 985 - 8;M16;2;Stk;
-37;Normteil;Sicherungsring DIN 471;d12;2;Stk;
-38;Normteil;Zylinderschraube DIN 912 - 8.8;M6x30;22;Stk;
-39;Normteil;Zylinderschraube DIN 912 - 8.8;M6x40;32;Stk;
-40;Normteil;Zylinderschraube DIN 912 - 8.8;M8x20;4;Stk;
-41;Normteil;Zylinderschraube DIN 912 - 8.8;M8x25;4;Stk;
-42;Normteil;Zylinderschraube DIN 912 - 8.8;M8x40;22;Stk;
-43;Normteil;Zylinderschraube DIN 912 - 8.8;M8x55;8;Stk;
-44;Normteil;Zylinderschraube DIN 912 - 8.8;M8x60;4;Stk;
-45;Normteil;Zylinderschraube DIN 912 - 8.8;M8x65;2;Stk;
-46;Normteil;Zylinderschraube DIN 912 - 8.8;M12x55;2;Stk;
-47;Normteil;Zylinderschraube DIN 912 - 8.8;M16x110;2;Stk;
-48;Zukauf;Bockrolle seitlich, Rad d75x24 PU/TPE non-marking;Tragkraft >= 100 kg;2;Stk;5 mm Bodenluft einstellen [UNVERIFIED]
-49;Zukauf;Gummifuss d40x20, M8-Gewindebolzen, non-marking;PU/TPE hell;4;Stk;parkettfreundlich
-50;Zukauf;Gummifuss d40x20, M8-Gewindebolzen, non-marking;PU/TPE hell;2;Stk;Stuetze
-51;Zukauf;Gummilippe/EPDM-Vierkant 25x8;812 mm;2;Stk;geklebt, Schutz gegen Wegrollen
-52;Zukauf;Gummipuffer selbstklebend d25;5 mm;6;Stk;0-Grad-Anschlag
-53;Zukauf;Rohrstopfen 40x40x3 mit Gewinde M8;PA/Stahl;2;Stk;
-54;Zukauf;Rueckenpolster Grip Vinyl;780x300x60;1;Stk;[UNVERIFIED] Masse/Lochbild
-55;Zukauf;Sitzpolster Grip Vinyl;340x300x60;1;Stk;[UNVERIFIED] Masse/Lochbild
+10;Halbzeug;Rechteckrohr 40x40x3 S235JR;Zuschnitt siehe cutlist.md;2.92;m;netto, Verschnitt zuschlagen
+11;Halbzeug;Rundstahl d12 h9 42CrMo4+QT;Zuschnitt siehe cutlist.md;0.10;m;netto, Verschnitt zuschlagen
+12;Halbzeug;Winkel 30x30x4 S235JR;Zuschnitt siehe cutlist.md;0.26;m;netto, Verschnitt zuschlagen
+13;Halbzeug;Winkel 40x40x4 S235JR;Zuschnitt siehe cutlist.md;0.08;m;netto, Verschnitt zuschlagen
+14;Normteil;Anlaufscheibe PTFE/POM;16/30x2;4;Stk;Holm - Scharnierbock
+15;Normteil;Blindnietmutter Kleinflansch, Stahl;M6;6;Stk;
+16;Normteil;Blindnietmutter Kleinflansch, Stahl;M8;6;Stk;
+17;Normteil;Bundlose Gleitbuchse Bronze/PTFE;16/18x30;2;Stk;
+18;Normteil;Passscheibe DIN 988;12x18x2;2;Stk;
+19;Normteil;Rampa-Muffe Typ B;M6x15;36;Stk;
+20;Normteil;Rampa-Muffe Typ B;M8x18;12;Stk;
+21;Normteil;Scheibe DIN 125 A;M8;26;Stk;
+22;Normteil;Scheibe DIN 125 A;M10;2;Stk;
+23;Normteil;Scheibe DIN 125 A;M12;2;Stk;
+24;Normteil;Scheibe DIN 125 A;M16;4;Stk;
+25;Normteil;Scheibe DIN 433 (klein);M8;10;Stk;
+26;Normteil;Scheibe DIN 9021;M6;36;Stk;
+27;Normteil;Scheibe DIN 9021;M8;16;Stk;
+28;Normteil;Senkschraube DIN 7991 - 8.8;M6x20;6;Stk;
+29;Normteil;Senkschraube DIN 7991 - 8.8;M8x20;6;Stk;
+30;Normteil;Senkschraube DIN 7991 - 8.8;M8x30;4;Stk;
+31;Normteil;Senkschraube DIN 7991 - 8.8;M8x65;4;Stk;
+32;Normteil;Sicherungsmutter DIN 985 - 8;M8;22;Stk;
+33;Normteil;Sicherungsmutter DIN 985 - 8;M12;2;Stk;
+34;Normteil;Sicherungsmutter DIN 985 - 8;M16;2;Stk;
+35;Normteil;Sicherungsring DIN 471;d12;2;Stk;
+36;Normteil;Zylinderschraube DIN 912 - 8.8;M6x30;14;Stk;
+37;Normteil;Zylinderschraube DIN 912 - 8.8;M6x40;24;Stk;
+38;Normteil;Zylinderschraube DIN 912 - 8.8;M8x20;6;Stk;
+39;Normteil;Zylinderschraube DIN 912 - 8.8;M8x25;4;Stk;
+40;Normteil;Zylinderschraube DIN 912 - 8.8;M8x40;18;Stk;
+41;Normteil;Zylinderschraube DIN 912 - 8.8;M8x60;2;Stk;
+42;Normteil;Zylinderschraube DIN 912 - 8.8;M8x75;2;Stk;
+43;Normteil;Zylinderschraube DIN 912 - 8.8;M10x30;2;Stk;
+44;Normteil;Zylinderschraube DIN 912 - 8.8;M12x55;2;Stk;
+45;Normteil;Zylinderschraube DIN 912 - 8.8;M16x110;2;Stk;
+46;Zukauf;Bockrolle seitlich, Rad d75x24 PU/TPE non-marking;Tragkraft >= 100 kg;2;Stk;5 mm Bodenluft einstellen [UNVERIFIED]
+47;Zukauf;Buegelgriff 180 mm Lochabstand, M8;h=40;1;Stk;Kippgriff vorn
+48;Zukauf;Gummifuss d40x20, M8-Gewindebolzen, non-marking;PU/TPE hell;4;Stk;parkettfreundlich
+49;Zukauf;Gummipuffer selbstklebend d25;5 mm;6;Stk;0-Grad-Anschlag
+50;Zukauf;Rohrstopfen 40x40x3 mit Gewinde M10;Stahl;2;Stk;
+51;Zukauf;Rueckenpolster Grip Vinyl;780x300x60;1;Stk;[UNVERIFIED] Masse/Lochbild
+52;Zukauf;Sitzpolster Grip Vinyl;340x300x60;1;Stk;[UNVERIFIED] Masse/Lochbild

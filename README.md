@@ -38,7 +38,7 @@ Exit-Code 1 bei jedem `FAIL`. Gerenderte Komponenten liegen in `out/.cache` (Sch
 | `out/ladder.dxf` | Laserkontur der Kerbleiter (2 Stück) |
 | `out/bom.csv`, `out/cutlist.md` | Stückliste (`;`-getrennt, UTF-8 mit BOM), Zuschnittliste |
 | `out/calcs.txt` | Berechnungsprotokoll |
-| `out/variants.md` | Prüfergebnis aller 54 Variantenkombinationen |
+| `out/variants.md` | Prüfergebnis aller 66 Variantenkombinationen |
 
 In der GUI `assembly.scad` öffnen. Schalter: `backrest_angle_deg`, `section_view`, `section_y`, `explode`, `show_pads`, `show_equipment`, `export_part`.
 
@@ -48,7 +48,7 @@ In der GUI `assembly.scad` öffnen. Schalter: `backrest_angle_deg`, `section_vie
 
 | Parameter | Werte (erster = Default) |
 |---|---|
-| `leg_drive_variant` | `offset_cantilever`, `narrow_outrigger`, `full_box` |
+| `leg_drive_variant` | `slim_flush`, `offset_cantilever`, `narrow_outrigger`, `full_box` |
 | `mobility_variant` | `tip_and_roll`, `workbench_casters`, `under_casters_50` |
 | `storage_variant` | `open_bays_dividers`, `dual_side_drawers`, `end_drawer` |
 | `ladder_variant` | `laser_notched_flatbar`, `bolted_pin_ladder` |
@@ -61,14 +61,17 @@ Konstruktive Festlegungen:
 - **Kerbleiter:** Der 50 mm hohe Flachstahl würde 50 mm über Deck reichen, dort liegen aber die Querträger. Er sitzt deshalb 9 mm tief in einer Nut im Deckel.
 - **Bolzenleiter:** Zwei liegende Flachstähle 30x12 mit stehenden M10-Bolzen, von unten durch den Deckel eingeschraubt. Querliegende Sprossen scheiden aus, weil die Strebe bei 0° in derselben Ebene liegt.
 - **Anschläge:** 0° über Gummipuffer auf den Rails, Endanschlag bei 57° über Zapfen M6 im Bogenlangloch des Scharnierbocks.
+- **`slim_flush` (Default):** Die beiden Stege unter den Rails sind zugleich die Außenwände. Der Korpus ist 249 mm breit, der Deckel 300 mm wie das Polster. Über 150 mm Höhe steht nur Verschraubung bis 3 mm je Seite über, die Ellenbogen bleiben beim Bankdrücken frei. Die Box reicht bis 40 mm vor die Sitzvorderkante, davor sitzt nur der Kippgriff. Vorn stehen die Gummifüße direkt unter der Box, Stützen oder Traversen unter dem Sitz gibt es nicht. Den seitlichen Stand sichert eine 580 mm breite Bodentraverse am Kopfende. Scheiben stehen als Paket quer im Kanal, die KH-Stangen liegen im langen Fenster daneben.
+- **`slim_flush`, Rails:** M8 senkrecht durch den unteren Rail-Flansch in Rampa-Muffen der Stege, Zugang über Bohrungen d15 im oberen Flansch.
 - **Cantilever-Stütze:** zwei Rohre 40x40x3 innerhalb der Polsterbreite. Mit `under_casters_50` entfallen sie, damit die Bank rollt. Der Nachweis des Kragarms gilt ohne Stütze.
 - **`narrow_outrigger`:** Der Korpus beginnt 98 mm hinter der Polsterkante, die Traversen liegen außen vor den Stirnwänden, der Deckel kragt hinten 68 mm aus.
 
 ## Einschränkungen
 
 - **Polsterspalt 74 mm bei 0°.** Er folgt aus Drehpunkt unter dem Polster, starrem Sitz und 55°: `(z_Oberkante − z_piv)·sin 55° + Luft`. Kleiner wird er nur mit dünnerem Polster, kleinerem `angle_max` oder Drehpunkt seitlich neben dem Polster.
-- **Tip & Roll beladen:** Die Anhebekraft liegt über dem Richtwert von 350 N (siehe `calcs.txt`). Scheiben vor dem Verfahren entnehmen.
+- **Tip & Roll beladen:** Die Anhebekraft liegt mit 336 N knapp unter dem Richtwert von 350 N, bei `offset_cantilever` mit 394 N darüber. Scheiben vor dem Verfahren entnehmen.
 - **`under_casters_50`:** Der Stauraum ist zu niedrig für stehende Scheiben mit d = 230 mm.
+- **`slim_flush`:** Nicht mit `dual_side_drawers` kombinierbar, weil es keine Seitenfächer gibt.
 - **`dual_side_drawers`:** Die Fächer sind für KH-Stangen von 400 mm zu kurz. Mit `narrow_outrigger` passen nur 6 von 8 Scheiben hinein.
 
 ## Offene Messpunkte `[UNVERIFIED]`

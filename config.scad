@@ -5,7 +5,7 @@
 // =====================================================================
 
 // --- Architektur-Varianten --------------------------------------------
-leg_drive_variant  = "offset_cantilever";    // offset_cantilever | narrow_outrigger | full_box
+leg_drive_variant  = "slim_flush";           // slim_flush | offset_cantilever | narrow_outrigger | full_box
 mobility_variant   = "tip_and_roll";         // tip_and_roll | workbench_casters | under_casters_50
 storage_variant    = "open_bays_dividers";   // open_bays_dividers | dual_side_drawers | end_drawer
 ladder_variant     = "laser_notched_flatbar";// laser_notched_flatbar | bolted_pin_ladder
@@ -126,12 +126,16 @@ L_total  = x_seat + L_seat;                    // Laenge ueber Polster
 
 // --- Korpus je Variante --------------------------------------------------------------------
 is_cant   = leg_drive_variant == "offset_cantilever";
-is_narrow = leg_drive_variant == "narrow_outrigger";
+is_slim   = leg_drive_variant == "slim_flush";  // Stege = Aussenwaende, oben nichts breiter als das Polster
+is_narrow = is_slim || leg_drive_variant == "narrow_outrigger"; // Stand ueber Traversen
 cant_len  = 180;                               // freitragender Sitzbereich
-corpus_w  = is_cant ? 480 : is_narrow ? 380 : 500;
-trav_w    = 580;                               // Traversenbreite
-corpus_x0 = is_narrow ? 98 : 0;
-top_x0    = is_narrow ? 30 : corpus_x0;        // Deckel kragt hinten ueber die Traverse (Leiterauflage)
+corpus_w  = is_slim ? 2*y_rail + t_ply : is_cant ? 480 : is_narrow ? 380 : 500;
+top_w     = is_slim ? pad_w : corpus_w;        // Deckelbreite
+trav_w    = 580;                               // Traversenbreite hinten
+trav_n    = is_slim ? 1 : 2;                   // slim: nur hinten, vorn stehen die Fuesse direkt unter der Box
+trav_bolt_y = is_slim ? 60 : 160;
+corpus_x0 = is_narrow ? x_piv - 685 : 0;       // Korpus wandert mit der Leiter, falls L_back abweicht
+top_x0    = is_narrow ? corpus_x0 - 68 : corpus_x0;        // Deckel kragt hinten ueber die Traverse (Leiterauflage)
 corpus_x1 = is_cant ? L_total - cant_len : is_narrow ? L_total - 40 : L_total;
 stile_l   = 79;                                // Eckstiele zwischen Stirnwand und Fach
 x_bay0    = corpus_x0 + t_ply + stile_l;
@@ -147,12 +151,18 @@ rail_x0 = 10; rail_x1 = L_total - 13;
 back_cross_x = [back_hole_x0, back_hole_x0 + back_hole_dx/2, back_hole_x0 + back_hole_dx];
 seat_carr_x  = [x_seat + 60, x_seat + 60 + seat_hole_dx];
 
+// slim_flush: Stege tragen Fenster, dazwischen Pfosten mit Schrauben; alles folgt Scheibe, Polster und Drehpunkt
+slim_x_mid = max(corpus_x0 + 90 + plate_d + 15 + 18, back_cross_x[1] + 38); // Rail-Anker im Mittelpfosten, frei vom Gummipuffer
+win_z = 18;                                    // Fenster-Unterkante ueber Boden = Rollsicherung
+windows = [[corpus_x0 + 90, corpus_x0 + 90 + plate_d + 15, plate_d + 10], [slim_x_mid + 47, corpus_x1 - 189, 170]]; // [x0, x1, Hoehe]
+
 // Schraubpositionen Deckel/Boden
-web_screw_x   = [for (i=[0:3]) corpus_x0 + 81 + i*(corpus_x1 - corpus_x0 - 162)/3];
+web_screw_x   = is_slim ? [corpus_x0+37, slim_x_mid+32, corpus_x1-169, corpus_x1-44] : [for (i=[0:3]) corpus_x0 + 81 + i*(corpus_x1 - corpus_x0 - 162)/3];
 panel_screw_y = [-(corpus_w/2-45), 0, corpus_w/2-45];
-stile_screw_x = [corpus_x0+40, corpus_x0+80, corpus_x1-80, corpus_x1-40];
-anchor = concat([[corpus_x0+50, 1], [330, 1], [600, 1]],
+stile_screw_x = is_slim ? [] : [corpus_x0+40, corpus_x0+80, corpus_x1-80, corpus_x1-40];
+anchor = is_slim ? [] : concat([[corpus_x0+50, 1], [330, 1], [600, 1]],
                 is_cant ? [] : [[980, 1]], [[corpus_x1-(is_cant?50:70), -1]]); // [x, Richtung]
+slim_anchor_x = [corpus_x0+60, slim_x_mid, x_piv-183, x_piv+87, seat_carr_x[0]+116];   // M8 im Rail senkrecht in Rampa M8 der Stege
 lad_seg_x = [for (i=[1:3]) (notch_x[i]+notch_x[i+1])/2];
 lad_x0 = notch_x[0] - 25;  lad_x1 = notch_x[4] + 25;
 
@@ -164,18 +174,20 @@ z_handle_post = 250;
 // --- Mobilitaet ----------------------------------------------------------------------------------
 foot_d = 40;
 x_trav = [corpus_x0 - 20, corpus_x1 + 20];     // Traversenachsen
-foot_x = is_narrow ? x_trav : [corpus_x0 + 110, corpus_x1 - 60];
-foot_y = is_narrow ? trav_w/2 - 50 : corpus_w/2 - 35;
+foot_x = is_slim ? [x_trav[0], corpus_x1 - 80] : is_narrow ? x_trav : [corpus_x0 + 110, corpus_x1 - 60];
+foot_y = is_slim ? [trav_w/2 - 50, corpus_w/2 - 24.5] : is_narrow ? [trav_w/2 - 50, trav_w/2 - 50] : [corpus_w/2 - 35, corpus_w/2 - 35]; // hinten, vorn
 wheel_d = 75; wheel_w = 24; wheel_gap = 5;     // Bockrolle PU/TPE, 5 mm Bodenluft
-x_axle  = is_narrow ? 20 : corpus_x0 + 30;
+x_axle  = is_narrow ? x_trav[0] - 58 : corpus_x0 + 30;
 y_mount = is_narrow ? trav_w/2 : corpus_w/2;
 wb_wheel_d = 50; casters_engaged = false;      // Heberolle [UNVERIFIED]
-caster_d = 50; caster_y = is_narrow ? trav_w/2 - 50 : corpus_w/2 - 50;
-caster_x = is_narrow ? x_trav : [corpus_x0+60, corpus_x1-60];
+caster_d = 50; caster_y = is_slim ? [trav_w/2 - 50, corpus_w/2 - 50] : is_narrow ? [trav_w/2 - 50, trav_w/2 - 50] : [corpus_w/2 - 50, corpus_w/2 - 50];
+caster_x = is_slim ? [x_trav[0], corpus_x1 - 60] : is_narrow ? x_trav : [corpus_x0+60, corpus_x1-60];
 
 // --- Stauraum ------------------------------------------------------------------------------------
 t_div = 12; h_div = 200; web_groove = 5;
 lip_h = 25; lip_t = 8;
+// Fuesse/Rollen direkt im Boden (Index 0 = hinten, 1 = vorn), Rest an Traversen
+floor_i = is_slim ? [1] : is_narrow ? [] : [0, 1];
 mat_end = is_narrow ? 20 : 2;                  // Freiraum fuer Muttern der Traverse
 slide_w = 12.7; slide_h = 27; slide_l = 182;   // Vollauszug-/Teilauszug-Mini [UNVERIFIED]
 end_slide_l = 600; end_slide_h = 45;           // 45-mm-Schiene [UNVERIFIED]
@@ -185,7 +197,9 @@ drw_plates_ok  = plate_d + 21 + t_drw + 5 <= h_side - 10;      // Scheibe steht 
 
 // --- Assertions (harte Vorgaben) --------------------------------------------------------------------
 function has(v, l) = len(search([v], l)) > 0 && search([v], l)[0] != [];
-assert(has(leg_drive_variant, ["offset_cantilever","narrow_outrigger","full_box"]), "leg_drive_variant");
+assert(!(is_slim && storage_variant == "dual_side_drawers"), "slim_flush hat keine Seitenfaecher: open_bays_dividers oder end_drawer");
+assert(!is_slim || windows[1][0] + 100 < windows[1][1], "slim_flush: Korpus zu kurz fuer zwei Fenster");
+assert(has(leg_drive_variant, ["slim_flush","offset_cantilever","narrow_outrigger","full_box"]), "leg_drive_variant");
 assert(has(mobility_variant, ["tip_and_roll","workbench_casters","under_casters_50"]), "mobility_variant");
 assert(has(storage_variant, ["open_bays_dividers","dual_side_drawers","end_drawer"]), "storage_variant");
 assert(has(ladder_variant, ["laser_notched_flatbar","bolted_pin_ladder"]), "ladder_variant");
