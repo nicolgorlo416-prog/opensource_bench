@@ -9,6 +9,7 @@ module fr_rails() for (s=[0,1]) mirror([0,s,0]) {
   difference() {
     translate([rail_x0,y_rail,z_railc]) rect_tube(rail_x1-rail_x0,rail_w,rail_h,rail_t);
     for (a=anchor) drill_y(a[0]-14*a[1],y_rail,z_railc,9);
+    if (is_slim) for (x=slim_anchor_x) { drill_z(x,y_rail,z_deck,9,20); drill_z(x,y_rail,z_deck+rail_h,15,20); }
     for (b=br_bolt) drill_y(x_piv+b,y_rail,z_railc,9);
     drill_y(x_piv,y_rail,z_piv,16.5);
     for (x=seat_carr_x) drill_z(x,y_rail,z_deck+rail_h,rivnut_d(8),30);
@@ -58,7 +59,10 @@ module fr_brackets() mir_y() {
 module fr_buffers() mir_y() for (x=back_cross_x) {
   bom("Zukauf","Gummipuffer selbstklebend d25",str(t_buffer," mm"),1,"0-Grad-Anschlag");
   translate([x,y_rail,z_deck+rail_h]) cylinder(d=25,h=t_buffer); }
-module fr_fast_anchor() mir_y() for (a=anchor) {
+module fr_fast_anchor() mir_y() if (is_slim) for (x=slim_anchor_x) { // Kopf im Rohr, Zugang von oben d15
+  translate([x,y_rail,z_deck+rail_t]) { din433(8); translate([0,0,1.6]) din912(8,40); }
+  translate([x,y_rail,z_top0]) rampa(8);
+} else for (a=anchor) {
     translate([a[0]-14*a[1],y_rail_o+4,z_railc]) rotate([-90,0,0]) through(8,55,44);
     translate([a[0]+14*a[1],y_rail_o+22,z_deck+4]) through(8,40,25,[false,true]);
 }

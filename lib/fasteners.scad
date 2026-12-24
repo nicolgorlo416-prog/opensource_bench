@@ -19,6 +19,7 @@ module csk_cut(d, l=60) { // Senkbohrung passend zu din7991, z=0 Oberflaeche
 module ring(d, D, h) rotate_extrude(convexity=4) translate([d/2,0]) square([(D-d)/2,h]);
 module din9021(d) { bom("Normteil","Scheibe DIN 9021",str("M",d)); ring(d+.4, wd(d), wt(d)); }
 module din125(d)  { bom("Normteil","Scheibe DIN 125 A",str("M",d)); ring(d+.4, w1d(d), w1t(d)); }
+module din433(d)  { bom("Normteil","Scheibe DIN 433 (klein)",str("M",d)); ring(d+.4, 14.8, 1.6); }
 module din985(d)  { bom("Normteil","Sicherungsmutter DIN 985 - 8",str("M",d));
   linear_extrude(nh(d), convexity=8) difference() { circle(d=nd(d), $fn=6); circle(d=d+.2); } }
 module din471(d)  { bom("Normteil","Sicherungsring DIN 471",str("d",d)); ring(d, d+5, 1); }

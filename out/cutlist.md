@@ -1,6 +1,6 @@
 # Zuschnittliste
 
-Variante: `offset_cantilever`, `tip_and_roll`, `open_bays_dividers`, `laser_notched_flatbar`
+Variante: `slim_flush`, `tip_and_roll`, `open_bays_dividers`, `laser_notched_flatbar`
 
 Fertigmasse in mm ohne Saegeblattzugabe. Generiert, nicht von Hand aendern.
 
@@ -8,32 +8,30 @@ Fertigmasse in mm ohne Saegeblattzugabe. Generiert, nicht von Hand aendern.
 
 | Stk | Bauteil | Laenge | Breite | Dicke | Hinweis |
 |---:|---|---:|---:|---:|---|
-| 3 | Trennsteg | 200 | 119.5 | 12 | ueber Lippe ausgeklinkt, entnehmbar |
+| 2 | Trennsteg quer | 216 | 200 | 12 | in 5-mm-Nuten der Stege, vor dem Deckel einsetzen |
 
-Nettoflaeche: **0.07 m²**
+Nettoflaeche: **0.09 m²**
 
 ## Birke Multiplex 21
 
 | Stk | Bauteil | Laenge | Breite | Dicke | Hinweis |
 |---:|---|---:|---:|---:|---|
-| 1 | Boden | 1014 | 480 | 21 |  |
-| 1 | Mittelsteg links | 972 | 278 | 21 |  |
-| 1 | Mittelsteg rechts | 972 | 278 | 21 |  |
-| 1 | Stirnwand hinten | 480 | 278 | 21 | mit Oeffnung Mittelkanal |
-| 1 | Stirnwand vorn | 480 | 278 | 21 |  |
-| 4 | Eckstiel | 278 | 79 | 21 |  |
-| 1 | Deckel | 1014 | 480 | 21 | 2 Nuten 9 tief fuer Leiter, Senkungen d19x9 |
+| 1 | Boden | 1056 | 249 | 21 |  |
+| 1 | Seitenwand/Steg links | 1014 | 278 | 21 | Fenster [x0, x1, Hoehe] ab Stegende: [[69, 314, 240], [379, 846, 170]] UK 18 |
+| 1 | Seitenwand/Steg rechts | 1014 | 278 | 21 | Fenster [x0, x1, Hoehe] ab Stegende: [[69, 314, 240], [379, 846, 170]] UK 18 |
+| 1 | Stirnwand hinten | 249 | 278 | 21 | mit Oeffnung Mittelkanal |
+| 1 | Stirnwand vorn | 249 | 278 | 21 |  |
+| 1 | Deckel | 1124 | 300 | 21 | 2 Nuten 9 tief fuer Leiter, Senkungen d19x9 |
 
-Nettoflaeche: **1.87 m²**
+Nettoflaeche: **1.30 m²**
 
 ## EPDM/Gummimatte 4
 
 | Stk | Bauteil | Laenge | Breite | Dicke | Hinweis |
 |---:|---|---:|---:|---:|---|
-| 1 | Matte Mittelkanal | 968 | 205 | 4 |  |
-| 2 | Matte Seitenfach | 968 | 106.5 | 4 | Ecken an Stielen ausklinken |
+| 1 | Matte Mittelkanal | 974 | 205 | 4 |  |
 
-Nettoflaeche: **0.40 m²**
+Nettoflaeche: **0.20 m²**
 
 ## Flachstahl 30x8 S235JR
 
@@ -88,18 +86,10 @@ Nettolaenge: **1.44 m**
 
 | Stk | Bauteil | Laenge | Hinweis |
 |---:|---|---:|---|
+| 1 | Traverse hinten | 580 | Enden mit Stopfen M10 |
 | 2 | Basisrail | 1171 |  |
-| 2 | Cantilever-Stuetze | 320 |  |
 
-Nettolaenge: **2.98 m**
-
-## Rundrohr 25x2 S235JR
-
-| Stk | Bauteil | Laenge | Hinweis |
-|---:|---|---:|---|
-| 1 | Griffrohr zwischen Stuetzen | 187.8 | Moosgummi-Ueberzug |
-
-Nettolaenge: **0.19 m**
+Nettolaenge: **2.92 m**
 
 ## Rundstahl d12 h9 42CrMo4+QT
 
@@ -121,7 +111,6 @@ Nettolaenge: **0.26 m**
 
 | Stk | Bauteil | Laenge | Hinweis |
 |---:|---|---:|---|
-| 8 | Rail-Anker | 60 |  |
-| 4 | Stuetzenwinkel | 36 |  |
+| 2 | Rollenwinkel Traverse | 40 |  |
 
-Nettolaenge: **0.62 m**
+Nettolaenge: **0.08 m**

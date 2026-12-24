@@ -11,9 +11,9 @@ include <parts/pads.scad>
 
 a = (export_part=="" || export_posed) ? backrest_angle_deg : 0;
 
-// COMP|Name|Baugruppe|Kinematik|Dichte kg/m3 (0 = Zukaufmasse/keine)
+// COMP|Name|Baugruppe|Kinematik|Dichte kg/m3 (0 = Zukaufmasse/keine)|Explosionsvektor
 module comp(name, grp, kin, rho, ex, col) {
-  echo(str("COMP|",name,"|",grp,"|",kin,"|",rho));
+  echo(str("COMP|",name,"|",grp,"|",kin,"|",rho,"|",ex));
   if (export_part=="" || export_part==name) color(col) translate(explode*ex) children();
 }
 module on_back() translate([x_piv,0,z_piv]) rotate([0,a,0]) translate([-x_piv,0,-z_piv]) children();
@@ -26,14 +26,14 @@ module bench() {
   comp("corpus_bottom","corpus","static",rho_ply,[0,0,-150],wood) corpus_bottom();
   comp("corpus_webs","corpus","static",rho_ply,[0,0,0],"Tan") corpus_webs();
   comp("corpus_panels","corpus","static",rho_ply,[0,0,0],wood) corpus_panels();
-  comp("corpus_stiles","corpus","static",rho_ply,[0,0,0],"Tan") corpus_stiles();
+  if (!is_slim) comp("corpus_stiles","corpus","static",rho_ply,[0,0,0],"Tan") corpus_stiles();
   if (storage_variant=="dual_side_drawers") comp("corpus_bulkheads","corpus","static",rho_ply,[0,0,0],"Tan") corpus_bulkheads();
   comp("corpus_top","corpus","static",rho_ply,[0,0,150],wood) corpus_top();
   comp("corpus_fast_top","corpus","static",rho_steel,[0,0,190],bolt) corpus_fast(0);
   comp("corpus_fast_bottom","corpus","static",rho_steel,[0,0,-190],bolt) corpus_fast(1);
   comp("corpus_fast_ends","corpus","static",rho_steel,[0,0,0],bolt) corpus_fast(2);
-  comp("st_mats","storage_insert","static",rho_rubber,[0,0,-60],rub) st_mats();
-  if (storage_variant!="dual_side_drawers") comp("st_lips","storage_insert","static",rho_rubber,[0,0,-60],"Black") st_lips();
+  if (!is_slim || storage_variant!="dual_side_drawers") comp("st_mats","storage_insert","static",rho_rubber,[0,0,-60],rub) st_mats();
+  if (!is_slim && storage_variant!="dual_side_drawers") comp("st_lips","storage_insert","static",rho_rubber,[0,0,-60],"Black") st_lips();
   if (storage_variant=="open_bays_dividers") comp("st_dividers","storage_insert","static",rho_ply,[0,0,-30],"Peru") st_dividers();
   if (storage_variant!="open_bays_dividers") {
     comp("st_drawers","storage_insert","static",rho_ply,[0,0,0],"Peru") st_drawers();
@@ -48,7 +48,7 @@ module bench() {
   comp("mob_handle","mobility","static",rho_steel,[0,0,0],"OrangeRed") mob_handle();
   comp("mob_fast","mobility","static",rho_steel,[0,0,0],bolt) mob_fast();
   comp("fr_rails","bench_frame","static",rho_steel,[0,0,300],"SteelBlue") fr_rails();
-  comp("fr_anchors","bench_frame","static",rho_steel,[0,0,240],steel) fr_anchors();
+  if (!is_slim) comp("fr_anchors","bench_frame","static",rho_steel,[0,0,240],steel) fr_anchors();
   comp("fr_carriers","bench_frame","static",rho_steel,[0,0,370],steel) fr_carriers();
   if (has_post) comp("fr_posts","bench_frame","static",rho_steel,[0,0,60],"SteelBlue") fr_posts();
   comp("fr_brackets","bench_frame","static",rho_steel,[0,0,300],"Goldenrod") fr_brackets();
@@ -80,7 +80,7 @@ module params() { // Rohwerte fuer Python (P|name|wert)
     ["x_axle",x_axle],["wheel_d",wheel_d],["wheel_gap",wheel_gap],["is_narrow",is_narrow],
     ["handle",has_post?[x_post,z_handle_post]:[corpus_x1+30,z_grip]],
     ["fy_S235",fy_S235],["fy_pin",fy_pin],["fy_88",fy_88],["fm_ply",fm_ply],["kmod_ply",kmod_ply],["stop",[stop_r,stop_a0,stop_overtravel]],
-    ["plate_d",plate_d],["plate_n",plate_n],["plate_m",plate_m],["plate_cap",plate_cap],["plates_fit",fits],["bar_n",bar_n],["bar_m",bar_m],["bars_ok",bars_ok]
+    ["n_anchor",is_slim?len(slim_anchor_x):len(anchor)],["is_slim",is_slim],["windows",windows],["plate_d",plate_d],["plate_n",plate_n],["plate_m",plate_m],["plate_cap",plate_cap],["plates_fit",fits],["bar_n",bar_n],["bar_m",bar_m],["bars_ok",bars_ok]
     ]) echo(str("P|",p[0],"|",p[1]));
 }
 params();

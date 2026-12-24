@@ -3,7 +3,7 @@
 
   verify_and_export.py                    Default-Variante: STL, PNG, DXF, BOM, Cutlist, Calcs
   verify_and_export.py -s mobility_variant=workbench_casters [-s ...]
-  verify_and_export.py --check-only --all-variants   alle 54 Kombinationen pruefen
+  verify_and_export.py --check-only --all-variants   alle 66 Kombinationen pruefen
 
 Exit-Code 1, sobald eine Pruefung FAIL liefert. Alle Masse stammen aus config.scad (Echo).
 """
@@ -16,14 +16,21 @@ import numpy as np
 import trimesh
 import manifold3d as m3
 
+import exploded_drawing
+
 ROOT = Path(__file__).resolve().parents[1]
 ASM = ROOT / "assembly.scad"
 CACHE = ROOT / "out" / ".cache"
 VARIANTS = OrderedDict(
-    leg_drive_variant=["offset_cantilever", "narrow_outrigger", "full_box"],
+    leg_drive_variant=["slim_flush", "offset_cantilever", "narrow_outrigger", "full_box"],
     mobility_variant=["tip_and_roll", "workbench_casters", "under_casters_50"],
     storage_variant=["open_bays_dividers", "dual_side_drawers", "end_drawer"],
     ladder_variant=["laser_notched_flatbar", "bolted_pin_ladder"])
+def combos():
+    """Alle zulaessigen Kombinationen; slim_flush hat keine Seitenfaecher fuer dual_side_drawers."""
+    return [c for c in itertools.product(*VARIANTS.values()) if not (c[0] == "slim_flush" and c[2] == "dual_side_drawers")]
+
+
 DEFAULT = {k: v[0] for k, v in VARIANTS.items()}
 VOL_TOL = 1.0   # mm3, numerisches Rauschen koplanarer Kontakte
 
@@ -74,7 +81,7 @@ class Model:
             elif f[0] == "CUT":
                 self.cut.append((f[1], f[2], *(round(float(v), 1) for v in f[3:6]), f[6]))
             elif f[0] == "COMP":
-                self.comps[f[1]] = dict(grp=f[2], kin=f[3], rho=float(f[4]))
+                self.comps[f[1]] = dict(grp=f[2], kin=f[3], rho=float(f[4]), ex=ast.literal_eval(f[5]))
 
     def component(self, name):
         """STL in Montagelage 0 Grad; Cache-Schluessel = Hash der ausgewerteten CSG."""
@@ -211,6 +218,7 @@ class Report:
 # Lastannahmen Statik (Abstaende ab Drehpunkt entlang der Lehne)
 BODY_SHARE = 0.65      # Anteil Koerpermasse auf der Lehne
 X_BAR = 500.0          # Langhantel (Brusthoehe)
+ELBOW_Z = 150.0        # oberhalb davon soll nichts seitlich ueber das Polster ragen
 
 
 def statics(model, r):
@@ -265,6 +273,12 @@ def statics(model, r):
         res = p["t_top"] - p["lad_sink"]
     r.chk("Deckel Biegung unter Leiter (mittragend 150 mm)", (Vm/2)*(p["y_web_i"] - y_c)/(150*res**2/6), p["fm_ply"]*p["kmod_ply"]/1.3, "N/mm2")
 
+    r.chk("Rail-Verankerung Lochleibung Multiplex", Hm/2/p["n_anchor"]/(8*p["t_top"]), fh, "N/mm2")
+    if p["is_slim"] and model.defs["storage_variant"] == "open_bays_dividers":
+        x0, x1, hw = p["windows"][0]; top = p["h_storage_int"] + p["t_mat"] - 18 - hw
+        M = Vm/2*(x1 - x0)/4      # Steg-Riegel und 100 mm Deckelstreifen tragen parallel, Rail ignoriert
+        r.chk("Riegel ueber Scheibenfenster Biegung", M*p["t_top"]/2/(100*p["t_top"]**3/12 + 21*max(top, 0)**3/12), p["fm_ply"]*p["kmod_ply"]/1.3, "N/mm2")
+
     r.h("5 Lehnenrahmen und Scharnier")
     w, h, t = p["spar"]
     I = (w*h**3 - (w-2*t)*(h-2*t)**3)/12; o = Lb - p["r_strut"]
@@ -303,8 +317,16 @@ def handling(model, r):
     x = p["L_total"] - 50
     r.chk("Laengs vorn: Nutzer sitzt auf Vorderkante, Kipp-/Standmoment", max(0, p["m_user"]*k*(x-ff)), m*(ff-c[0]), "kg*mm")
     r.chk("Laengs hinten: Nutzer sitzt auf Kopfende (x=50)", max(0, p["m_user"]*k*(fr-50)), m*(c[0]-fr), "kg*mm")
-    one = (p["m_barbell"]-20)/2
-    r.chk("Quer: Langhantel einseitig entladen (Scheiben bei y=950), Resultierende", one*950/(m+p["m_user"]+20+one), fy, "mm")
+    # Quer: Resultierende (x, y) gegen die Kippkante hinterer -> vorderer Fuss an derselben Stelle x
+    one = (p["m_barbell"]-20)/2; xb = p["x_piv"]-X_BAR
+    for name, loads in (
+            ("Langhantel einseitig entladen (Scheiben bei y=950)", [(p["m_user"], 600, 0), (20, xb, 0), (one, xb, 950)]),
+            ("Nutzer sitzt auf Seitenkante Sitz (y=150)", [(p["m_user"], p["L_total"]-150, 150)]),
+            ("sitzend, 25 kg einseitig bei y=500", [(p["m_user"], p["x_piv"]+100, 0), (25, p["x_piv"]+100, 500)])):
+        M = m + sum(q[0] for q in loads)
+        xr = (m*c[0] + sum(q[0]*q[1] for q in loads))/M; yr = sum(q[0]*q[2] for q in loads)/M
+        lim = fy[0] + (fy[1]-fy[0])*(xr-fr)/(ff-fr)
+        r.chk(f"Quer: {name}, Resultierende bei x={xr:.0f}", yr, lim, "mm")
     if model.defs["storage_variant"] == "end_drawer":
         r.chk("Laengs hinten: Auszug voll (45 kg + 8 kg) 75 % offen", 53*max(0, fr-(p["corpus"][0]+300-450)), (m-8)*(c[0]-fr), "kg*mm")
     if model.defs["mobility_variant"] == "tip_and_roll":
@@ -346,6 +368,8 @@ def geometry(model, r, sweep=2.5):
     r.chk("Gesamthoehe flach", hi[2], p["H_total"], "mm")
     r.chk("Gesamtbreite (hart)", hi[1]-lo[1], p["W_max"], "mm")
     r.chk("Gesamtbreite (Ziel Tuerdurchgang)", hi[1]-lo[1], p["W_target"], "mm", True)
+    zone = max(np.abs(m.vertices[m.vertices[:, 2] > ELBOW_Z][:, 1]).max(initial=0) for m in cur.values())
+    r.chk(f"Ellenbogenzone: Breite aller Teile ueber z={ELBOW_Z:.0f}", 2*zone, p["pad_w"] + 10, "mm", True)
     r.chk("Bodendurchdringung", max(0, -lo[2]), .01, "mm")
     col = collisions(model, sweep)
     r.chk(f"Kollisionen in Rasten {p['back_angles']} und Schwenk in {sweep}-Grad-Schritten", len(col), 0, "Paare")
@@ -434,15 +458,19 @@ def export(model, out):
              ["--imgsize", "1600,1000", "--camera", cam, "--projection", "o" if name[:4] in ("side", "fron", "rear", "top", "bott", "sect") else "p",
               "--colorscheme", "Tomorrow"], gui=True)
     with ThreadPoolExecutor(os.cpu_count()) as ex: list(ex.map(png, VIEWS.items()))
+    d = exploded_drawing
+    d.draw(model, lambda path, w, h: scad(path, {**model.defs, "backrest_angle_deg": 0, "explode": 1, "show_equipment": False}, [
+        "--imgsize", f"{w},{h}", "--camera", ",".join(map(str, (*d.CENTER, *d.ROT, d.DIST))), "--projection", "o", "--colorscheme", "Tomorrow"], gui=True),
+        out/"exploded.png", out/"exploded.pdf")
     (out/"ladder.dxf").unlink(missing_ok=True)
     if not model.p["pin_ladder"]: scad(out/"ladder.dxf", {**model.defs, "export_part": "ladder_2d"})
     write_lists(model, out)
 
 
-def prerender(combos):
+def prerender(todo):
     """Fuellt den STL-Cache; jede einzigartige Geometrie wird genau einmal gerendert."""
     with ThreadPoolExecutor(os.cpu_count()) as ex, tempfile.TemporaryDirectory() as t:
-        models = list(ex.map(lambda c: Model(dict(zip(VARIANTS, c))), combos))
+        models = list(ex.map(lambda c: Model(dict(zip(VARIANTS, c))), todo))
         def csg(job):
             i, (m, n) = job; f = Path(t)/f"{i}.csg"
             scad(f, {**m.defs, "export_part": n})
@@ -464,7 +492,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-s", "--set", action="append", default=[], metavar="VARIANTE=WERT")
     ap.add_argument("--check-only", action="store_true", help="nur pruefen, nichts exportieren")
-    ap.add_argument("--all-variants", action="store_true", help="alle 54 Kombinationen pruefen -> variants.md")
+    ap.add_argument("--all-variants", action="store_true", help="alle 66 Kombinationen pruefen -> variants.md")
     ap.add_argument("-o", "--out", type=Path, default=ROOT/"out")
     a = ap.parse_args()
     sel = {}
@@ -480,13 +508,13 @@ def main():
         export(model, a.out)
     if a.all_variants:
         rows = ["# Variantenmatrix", "", "| Bein | Mobilitaet | Stauraum | Leiter | L x B x H | h_storage_int | Leermasse | FAIL | Warnungen |", "|---|---|---|---|---|---:|---:|---:|---|"]
-        combos = list(itertools.product(*VARIANTS.values()))
-        prerender(combos)
+        todo = combos()
+        prerender(todo)
         with ProcessPoolExecutor(os.cpu_count()) as ex:
-            for row, bad in ex.map(check_combo, combos, chunksize=3):
+            for row, bad in ex.map(check_combo, todo, chunksize=3):
                 rows.append(row); fails += sum(l.startswith("[FAIL") for l in bad)
                 if bad: print(row, *bad, sep="\n    ")
-        print(f"{len(combos)} Varianten geprueft, siehe {a.out/'variants.md'}")
+        print(f"{len(todo)} Varianten geprueft, siehe {a.out/'variants.md'}")
         (a.out/"variants.md").write_text("\n".join(rows)+"\n", encoding="utf-8")
     return 1 if fails else 0
 
