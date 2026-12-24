@@ -1,0 +1,58 @@
+# Variantenmatrix
+
+| Bein | Mobilitaet | Stauraum | Leiter | L x B x H | h_storage_int | Leermasse | FAIL | Warnungen |
+|---|---|---|---|---|---:|---:|---:|---|
+| offset_cantilever | tip_and_roll | open_bays_dividers | laser_notched_flatbar | 1202 x 551 x 450 | 274 | 63 kg | 0 | Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad |
+| offset_cantilever | tip_and_roll | open_bays_dividers | bolted_pin_ladder | 1202 x 551 x 450 | 274 | 64 kg | 0 | Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad |
+| offset_cantilever | tip_and_roll | dual_side_drawers | laser_notched_flatbar | 1202 x 551 x 450 | 274 | 76 kg | 0 | Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| offset_cantilever | tip_and_roll | dual_side_drawers | bolted_pin_ladder | 1202 x 551 x 450 | 274 | 76 kg | 0 | Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| offset_cantilever | tip_and_roll | end_drawer | laser_notched_flatbar | 1215 x 551 x 450 | 274 | 66 kg | 0 | Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad |
+| offset_cantilever | tip_and_roll | end_drawer | bolted_pin_ladder | 1215 x 551 x 450 | 274 | 67 kg | 0 | Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad |
+| offset_cantilever | workbench_casters | open_bays_dividers | laser_notched_flatbar | 1202 x 600 x 450 | 274 | 65 kg | 0 | Polsterspalt 74 mm bei 0 Grad |
+| offset_cantilever | workbench_casters | open_bays_dividers | bolted_pin_ladder | 1202 x 600 x 450 | 274 | 65 kg | 0 | Polsterspalt 74 mm bei 0 Grad |
+| offset_cantilever | workbench_casters | dual_side_drawers | laser_notched_flatbar | 1202 x 600 x 450 | 274 | 77 kg | 0 | Polsterspalt 74 mm bei 0 Grad; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| offset_cantilever | workbench_casters | dual_side_drawers | bolted_pin_ladder | 1202 x 600 x 450 | 274 | 77 kg | 0 | Polsterspalt 74 mm bei 0 Grad; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| offset_cantilever | workbench_casters | end_drawer | laser_notched_flatbar | 1215 x 600 x 450 | 274 | 68 kg | 0 | Polsterspalt 74 mm bei 0 Grad |
+| offset_cantilever | workbench_casters | end_drawer | bolted_pin_ladder | 1215 x 600 x 450 | 274 | 68 kg | 0 | Polsterspalt 74 mm bei 0 Grad |
+| offset_cantilever | under_casters_50 | open_bays_dividers | laser_notched_flatbar | 1202 x 480 x 450 | 222 | 59 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum |
+| offset_cantilever | under_casters_50 | open_bays_dividers | bolted_pin_ladder | 1202 x 480 x 450 | 222 | 59 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum |
+| offset_cantilever | under_casters_50 | dual_side_drawers | laser_notched_flatbar | 1202 x 480 x 450 | 222 | 69 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| offset_cantilever | under_casters_50 | dual_side_drawers | bolted_pin_ladder | 1202 x 480 x 450 | 222 | 69 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| offset_cantilever | under_casters_50 | end_drawer | laser_notched_flatbar | 1215 x 480 x 450 | 222 | 61 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum |
+| offset_cantilever | under_casters_50 | end_drawer | bolted_pin_ladder | 1215 x 480 x 450 | 222 | 62 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum |
+| narrow_outrigger | tip_and_roll | open_bays_dividers | laser_notched_flatbar | 1221 x 651 x 450 | 274 | 62 kg | 0 | Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad |
+| narrow_outrigger | tip_and_roll | open_bays_dividers | bolted_pin_ladder | 1221 x 651 x 450 | 274 | 62 kg | 0 | Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad |
+| narrow_outrigger | tip_and_roll | dual_side_drawers | laser_notched_flatbar | 1221 x 651 x 450 | 274 | 74 kg | 0 | Anhebekraft am Griff, leer; Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad; Stauraum fasst 6 von 8 Scheiben; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| narrow_outrigger | tip_and_roll | dual_side_drawers | bolted_pin_ladder | 1221 x 651 x 450 | 274 | 74 kg | 0 | Anhebekraft am Griff, leer; Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad; Stauraum fasst 6 von 8 Scheiben; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| narrow_outrigger | tip_and_roll | end_drawer | laser_notched_flatbar | 1221 x 651 x 450 | 274 | 65 kg | 0 | Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad |
+| narrow_outrigger | tip_and_roll | end_drawer | bolted_pin_ladder | 1221 x 651 x 450 | 274 | 65 kg | 0 | Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad |
+| narrow_outrigger | workbench_casters | open_bays_dividers | laser_notched_flatbar | 1204 x 580 x 450 | 274 | 63 kg | 0 | Polsterspalt 74 mm bei 0 Grad |
+| narrow_outrigger | workbench_casters | open_bays_dividers | bolted_pin_ladder | 1204 x 580 x 450 | 274 | 64 kg | 0 | Polsterspalt 74 mm bei 0 Grad |
+| narrow_outrigger | workbench_casters | dual_side_drawers | laser_notched_flatbar | 1204 x 580 x 450 | 274 | 75 kg | 0 | Polsterspalt 74 mm bei 0 Grad; Stauraum fasst 6 von 8 Scheiben; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| narrow_outrigger | workbench_casters | dual_side_drawers | bolted_pin_ladder | 1204 x 580 x 450 | 274 | 75 kg | 0 | Polsterspalt 74 mm bei 0 Grad; Stauraum fasst 6 von 8 Scheiben; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| narrow_outrigger | workbench_casters | end_drawer | laser_notched_flatbar | 1204 x 580 x 450 | 274 | 67 kg | 0 | Polsterspalt 74 mm bei 0 Grad |
+| narrow_outrigger | workbench_casters | end_drawer | bolted_pin_ladder | 1204 x 580 x 450 | 274 | 67 kg | 0 | Polsterspalt 74 mm bei 0 Grad |
+| narrow_outrigger | under_casters_50 | open_bays_dividers | laser_notched_flatbar | 1221 x 580 x 450 | 222 | 60 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum |
+| narrow_outrigger | under_casters_50 | open_bays_dividers | bolted_pin_ladder | 1221 x 580 x 450 | 222 | 60 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum |
+| narrow_outrigger | under_casters_50 | dual_side_drawers | laser_notched_flatbar | 1221 x 580 x 450 | 222 | 70 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| narrow_outrigger | under_casters_50 | dual_side_drawers | bolted_pin_ladder | 1221 x 580 x 450 | 222 | 70 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| narrow_outrigger | under_casters_50 | end_drawer | laser_notched_flatbar | 1221 x 580 x 450 | 222 | 63 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum |
+| narrow_outrigger | under_casters_50 | end_drawer | bolted_pin_ladder | 1221 x 580 x 450 | 222 | 64 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum |
+| full_box | tip_and_roll | open_bays_dividers | laser_notched_flatbar | 1242 x 571 x 450 | 274 | 66 kg | 0 | Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad |
+| full_box | tip_and_roll | open_bays_dividers | bolted_pin_ladder | 1242 x 571 x 450 | 274 | 67 kg | 0 | Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad |
+| full_box | tip_and_roll | dual_side_drawers | laser_notched_flatbar | 1242 x 571 x 450 | 274 | 81 kg | 0 | Anhebekraft am Griff, leer; Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| full_box | tip_and_roll | dual_side_drawers | bolted_pin_ladder | 1242 x 571 x 450 | 274 | 81 kg | 0 | Anhebekraft am Griff, leer; Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| full_box | tip_and_roll | end_drawer | laser_notched_flatbar | 1255 x 571 x 450 | 274 | 69 kg | 0 | Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad |
+| full_box | tip_and_roll | end_drawer | bolted_pin_ladder | 1255 x 571 x 450 | 274 | 70 kg | 0 | Anhebekraft am Griff, mit Equipment; Polsterspalt 74 mm bei 0 Grad |
+| full_box | workbench_casters | open_bays_dividers | laser_notched_flatbar | 1242 x 620 x 450 | 274 | 68 kg | 0 | Polsterspalt 74 mm bei 0 Grad |
+| full_box | workbench_casters | open_bays_dividers | bolted_pin_ladder | 1242 x 620 x 450 | 274 | 68 kg | 0 | Polsterspalt 74 mm bei 0 Grad |
+| full_box | workbench_casters | dual_side_drawers | laser_notched_flatbar | 1242 x 620 x 450 | 274 | 82 kg | 0 | Polsterspalt 74 mm bei 0 Grad; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| full_box | workbench_casters | dual_side_drawers | bolted_pin_ladder | 1242 x 620 x 450 | 274 | 82 kg | 0 | Polsterspalt 74 mm bei 0 Grad; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| full_box | workbench_casters | end_drawer | laser_notched_flatbar | 1255 x 620 x 450 | 274 | 71 kg | 0 | Polsterspalt 74 mm bei 0 Grad |
+| full_box | workbench_casters | end_drawer | bolted_pin_ladder | 1255 x 620 x 450 | 274 | 71 kg | 0 | Polsterspalt 74 mm bei 0 Grad |
+| full_box | under_casters_50 | open_bays_dividers | laser_notched_flatbar | 1242 x 500 x 450 | 222 | 64 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum |
+| full_box | under_casters_50 | open_bays_dividers | bolted_pin_ladder | 1242 x 500 x 450 | 222 | 64 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum |
+| full_box | under_casters_50 | dual_side_drawers | laser_notched_flatbar | 1242 x 500 x 450 | 222 | 76 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| full_box | under_casters_50 | dual_side_drawers | bolted_pin_ladder | 1242 x 500 x 450 | 222 | 77 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum; KH-Stangen finden in dieser Variante keinen Platz im Fach |
+| full_box | under_casters_50 | end_drawer | laser_notched_flatbar | 1255 x 500 x 450 | 222 | 67 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum |
+| full_box | under_casters_50 | end_drawer | bolted_pin_ladder | 1255 x 500 x 450 | 222 | 67 kg | 0 | under_casters_50; Polsterspalt 74 mm bei 0 Grad; Scheiben d230 passen in dieser Variante nicht hochkant in den Stauraum |
